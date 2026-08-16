@@ -1,0 +1,33 @@
+# Project docs kept local, not pushed (owner instruction)
+CLAUDE.md
+french-pii-project-tracker.md
+decisions.md
+
+# Data — never committed directly to git.
+# data/private/ additionally must never be DVC-tracked (see CLAUDE.md non-negotiable #2).
+# data/raw/, data/generated/, data/benchmark/ are versioned via DVC instead once dvc add runs.
+data/raw/
+data/generated/
+data/benchmark/
+data/private/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+.env
+
+# MLflow local tracking (activates week 2)
+mlruns/
+.mlflow/
+
+# OS cruft
+.DS_Store
+Thumbs.db
