@@ -47,6 +47,55 @@ class UnhandledNirFormat(Exception):
     """
 
 
+def compute_nir_key(body: str) -> str:
+    """Compute the 2-digit NIR clé (checksum) for a 13-character body.
+
+    This is the shared arithmetic core used by both `is_valid_nir()` (to
+    check an existing NIR's clé) and the NIR generator (to compute the
+    correct clé for a freshly-assembled body) -- keeping it in one place
+    means the validation and generation sides can never silently drift apart
+    from each other.
+
+    Args:
+        body: the first 13 characters of a NIR (sex + year + month +
+            département + commune + order), digits only, except the
+            département field (characters 5-6) may be the Corsica letter
+            codes "2A" or "2B".
+
+    Returns:
+        The 2-digit clé as a zero-padded string, e.g. "32" or "05".
+
+    Raises:
+        UnhandledNirFormat: if the département field (characters 5-6) starts
+            with "97" or "98" (overseas territories) -- not implemented yet.
+        ValueError: if body isn't exactly 13 characters, or contains
+            non-digit characters outside the Corsica 2A/2B département case.
+    """
+    if len(body) != 13:
+        raise ValueError(f"NIR body must be 13 characters (got {len(body)}): {body!r}")
+
+    # Département code is characters at index 5-6 (0-indexed): 1 (sex) +
+    # 2 (year) + 2 (month) = 5 digits before it.
+    dept_code = body[5:7]
+
+    if dept_code.startswith(_OVERSEAS_DEPT_PREFIXES):
+        raise UnhandledNirFormat(
+            f"Overseas département code {dept_code!r} not supported: {body!r}"
+        )
+
+    # Substitute the Corsica letter codes with their mod-97 stand-ins before
+    # doing arithmetic -- "2A"/"2B" aren't valid int() input.
+    numeric_body = body
+    if dept_code in _CORSICA_SUBSTITUTIONS:
+        numeric_body = numeric_body.replace(dept_code, _CORSICA_SUBSTITUTIONS[dept_code], 1)
+
+    if not numeric_body.isdigit():
+        raise ValueError(f"NIR body contains non-digit characters outside 2A/2B: {body!r}")
+
+    key = 97 - (int(numeric_body) % 97)
+    return f"{key:02d}"
+
+
 def is_valid_nir(nir: str) -> bool:
     """Check whether a 15-digit (or 13+2-with-letters) NIR has a valid clé.
 
@@ -74,25 +123,14 @@ def is_valid_nir(nir: str) -> bool:
     if len(cleaned) != 15:
         raise ValueError(f"NIR must be 15 digits (got {len(cleaned)}): {nir!r}")
 
-    # Département code is characters at index 3-4 (0-indexed), i.e. the
-    # 4th and 5th digits: 1 (sex) + 2 (year) + 2 (month) = 5 digits before it.
-    dept_code = cleaned[5:7]
-
-    if dept_code.startswith(_OVERSEAS_DEPT_PREFIXES):
-        raise UnhandledNirFormat(
-            f"Overseas département code {dept_code!r} not supported: {nir!r}"
-        )
-
     body = cleaned[:13]
     key = cleaned[13:]
 
-    # Substitute the Corsica letter codes with their mod-97 stand-ins before
-    # doing arithmetic — "2A"/"2B" aren't valid int() input.
-    if dept_code in _CORSICA_SUBSTITUTIONS:
-        body = body.replace(dept_code, _CORSICA_SUBSTITUTIONS[dept_code], 1)
+    if not key.isdigit():
+        raise ValueError(f"NIR clé must be numeric: {nir!r}")
 
-    if not body.isdigit() or not key.isdigit():
-        raise ValueError(f"NIR contains non-digit characters outside 2A/2B: {nir!r}")
-
-    expected_key = 97 - (int(body) % 97)
-    return int(key) == expected_key
+    # compute_nir_key() raises UnhandledNirFormat/ValueError for overseas
+    # départements / malformed bodies -- let those propagate to the caller
+    # rather than catching them here, same behavior as before this refactor.
+    expected_key = compute_nir_key(body)
+    return key == expected_key
