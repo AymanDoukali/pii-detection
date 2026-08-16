@@ -6,7 +6,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = ["dvc", "datasets"]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = ["pytest", "ipywidgets"]
 
 [build-system]
 requires = ["hatchling"]

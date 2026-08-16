@@ -51,10 +51,12 @@ def is_valid_nir(nir: str) -> bool:
     """Check whether a 15-digit (or 13+2-with-letters) NIR has a valid clé.
 
     Args:
-        nir: the NIR as a string. Spaces are stripped before validation, so
-            both "185036912304532" and "1 85 03 69 123 045 32" are accepted.
-            Corsica NIRs may contain "2A" or "2B" in the département
-            position (characters 4-5 of the cleaned string).
+        nir: the NIR as a string. Spaces, dashes, and dots are stripped
+            before validation, so "185036912304532", "1 85 03 69 123 045 32",
+            "1-85-03-69-123-045-32", and "1.85.03.69.123.045.32" are all
+            accepted (real-world data uses all of these groupings). Corsica
+            NIRs may contain "2A" or "2B" in the département position
+            (characters 4-5 of the cleaned string).
 
     Returns:
         True if the checksum (clé, the last 2 digits) matches the mod-97
@@ -64,11 +66,11 @@ def is_valid_nir(nir: str) -> bool:
         UnhandledNirFormat: if the NIR's département code (characters 4-5)
             starts with "97" or "98" (overseas territories) — this
             validator does not yet implement their digit layout.
-        ValueError: if, after stripping spaces, the string isn't 15
-            characters long, or the digits (outside the Corsica 2A/2B
-            département letters) aren't numeric.
+        ValueError: if, after stripping spaces, dashes, and dots, the string
+            isn't 15 characters long, or the digits (outside the Corsica
+            2A/2B département letters) aren't numeric.
     """
-    cleaned = nir.replace(" ", "")
+    cleaned = nir.replace(" ", "").replace("-", "").replace(".", "")
     if len(cleaned) != 15:
         raise ValueError(f"NIR must be 15 digits (got {len(cleaned)}): {nir!r}")
 

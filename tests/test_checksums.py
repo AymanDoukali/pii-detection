@@ -23,6 +23,22 @@ def test_valid_nir_accepts_spaced_format():
     assert is_valid_nir("1 85 03 69 123 045 32") is True
 
 
+def test_valid_nir_accepts_dash_separated_format():
+    """Same NIR as the verified vector, dash-separated -- real openpii-1m
+    data uses this format alongside space-separated and unseparated, so all
+    three must be accepted.
+    """
+    assert is_valid_nir("1-85-03-69-123-045-32") is True
+
+
+def test_valid_nir_accepts_dot_separated_format():
+    """Same NIR as the verified vector, dot-separated -- also seen in
+    openpii-1m data (e.g. "2.76.01.17146.462.36"), alongside dash- and
+    space-separated.
+    """
+    assert is_valid_nir("1.85.03.69.123.045.32") is True
+
+
 def test_invalid_nir_wrong_key_is_rejected():
     """Same body as the verified vector, but with the clé off by one (33
     instead of 32) -- must be rejected.
