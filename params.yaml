@@ -1,0 +1,9 @@
+# Pipeline parameters, tracked by dvc.yaml stages' `params:` sections.
+# Changing a value here and re-running `dvc repro` will re-run any stage
+# that declared a dependency on that key.
+
+prepare_fr_dataset:
+  # Seeds NIR generation in scripts/prepare_fr_tier1_dataset.py. Keeping
+  # this fixed makes the pipeline reproducible: the same seed always
+  # produces byte-identical output.
+  seed: 42

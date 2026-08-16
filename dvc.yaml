@@ -1,0 +1,15 @@
+stages:
+  prepare_fr_dataset:
+    # Builds data/generated/fr_tier1.parquet: every openpii-1m FR-region
+    # row, with SOCIALNUM spans patched to valid-checksum NIRs (see
+    # decisions.md D003 and src/pii_gateway/data/openpii1m.py).
+    cmd: python scripts/prepare_fr_tier1_dataset.py
+    deps:
+      - scripts/prepare_fr_tier1_dataset.py
+      - src/pii_gateway/data/openpii1m.py
+      - src/pii_gateway/generators/nir.py
+      - src/pii_gateway/generators/checksums.py
+    params:
+      - prepare_fr_dataset.seed
+    outs:
+      - data/generated/fr_tier1.parquet

@@ -1,0 +1,29 @@
+schema: '2.0'
+stages:
+  prepare_fr_dataset:
+    cmd: python scripts/prepare_fr_tier1_dataset.py
+    deps:
+    - path: scripts/prepare_fr_tier1_dataset.py
+      hash: md5
+      md5: d189f32d0265ac6a1bdcb30d358b21b4
+      size: 1444
+    - path: src/pii_gateway/data/openpii1m.py
+      hash: md5
+      md5: bd2a0fc98a3b68044959d21c11d75d89
+      size: 6171
+    - path: src/pii_gateway/generators/checksums.py
+      hash: md5
+      md5: c793fb2f5e649d424dc69026f287661f
+      size: 6252
+    - path: src/pii_gateway/generators/nir.py
+      hash: md5
+      md5: 8c57b6e4c2bbcd536a97c9af5a689949
+      size: 6691
+    params:
+      params.yaml:
+        prepare_fr_dataset.seed: 42
+    outs:
+    - path: data/generated/fr_tier1.parquet
+      hash: md5
+      md5: 3104e6100dbd797cb9fd273fa400657c
+      size: 34055589
