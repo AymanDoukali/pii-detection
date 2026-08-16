@@ -11,6 +11,10 @@ data/generated/
 data/benchmark/
 data/private/
 
+# Exploratory/scratch notebooks — findings that matter get captured in
+# writeup/ or decisions.md instead, so the notebooks themselves are disposable.
+notebooks/lab/
+
 # Python
 __pycache__/
 *.py[cod]
