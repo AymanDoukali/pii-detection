@@ -3,7 +3,7 @@ name = "pii-gateway"
 version = "0.1.0"
 description = "Local French PII detection/masking model — pre-LLM gateway with zero network calls at inference."
 requires-python = ">=3.11,<3.12"
-dependencies = ["dvc", "datasets", "pyyaml"]
+dependencies = ["dvc", "datasets", "pyyaml", "modal"]
 
 [dependency-groups]
 dev = ["pytest", "ipykernel", "ipywidgets"]
