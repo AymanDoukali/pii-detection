@@ -1,4 +1,4 @@
-"""Tests for src/pii_gateway/generators/checksums.py — the NIR checksum rule.
+"""Tests for src/pii_gateway/generators/checksums/nir.py — the NIR checksum rule.
 
 Covers: a source-verified valid NIR, a deliberately-wrong-clé NIR (invalid),
 a Corsica (2A/2B) NIR, and the overseas-département "unhandled" path.
@@ -6,7 +6,7 @@ a Corsica (2A/2B) NIR, and the overseas-département "unhandled" path.
 
 import pytest
 
-from pii_gateway.generators.checksums import UnhandledNirFormat, is_valid_nir
+from pii_gateway.generators.checksums.nir import UnhandledNirFormat, is_valid_nir
 
 
 def test_valid_nir_matches_verified_vector():

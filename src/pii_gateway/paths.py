@@ -22,6 +22,8 @@ DATA_GENERATED_DIR = DATA_DIR / "generated"
 DATA_BENCHMARK_DIR = DATA_DIR / "benchmark"
 DATA_PRIVATE_DIR = DATA_DIR / "private"
 
+CONFIGS_DIR = PROJECT_ROOT / "configs"
+
 # Hugging Face's `datasets` / `huggingface_hub` libraries cache downloads
 # under ~/.cache/huggingface by default, outside the project. Pointing the
 # HF_HOME environment variable at this path instead (see notebooks/scripts

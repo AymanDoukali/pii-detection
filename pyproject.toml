@@ -3,10 +3,10 @@ name = "pii-gateway"
 version = "0.1.0"
 description = "Local French PII detection/masking model — pre-LLM gateway with zero network calls at inference."
 requires-python = ">=3.11,<3.12"
-dependencies = ["dvc", "datasets", "pyyaml", "modal"]
+dependencies = ["dvc", "datasets", "pyyaml", "modal", "httpx", "python-dotenv", "pydantic"]
 
 [dependency-groups]
-dev = ["pytest", "ipykernel", "ipywidgets"]
+dev = ["pytest", "ipykernel", "ipywidgets", "pytest-asyncio"]
 
 [build-system]
 requires = ["hatchling"]
@@ -17,3 +17,4 @@ packages = ["src/pii_gateway"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"

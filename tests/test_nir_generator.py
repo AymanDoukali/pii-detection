@@ -1,4 +1,4 @@
-"""Tests for src/pii_gateway/generators/nir.py.
+"""Tests for src/pii_gateway/generators/checksums/nir.py — generate_nir().
 
 Covers: generated NIRs always pass is_valid_nir(), département codes stay
 within the metropolitan-France scope, all four separator formats work, and
@@ -9,8 +9,7 @@ import random
 
 import pytest
 
-from pii_gateway.generators.checksums import is_valid_nir
-from pii_gateway.generators.nir import _DEPARTEMENT_CODES, generate_nir
+from pii_gateway.generators.checksums.nir import _DEPARTEMENT_CODES, generate_nir, is_valid_nir
 
 
 def test_generated_nirs_are_always_valid():

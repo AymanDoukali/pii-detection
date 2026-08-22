@@ -7,9 +7,25 @@ stages:
     deps:
       - scripts/prepare_fr_tier1_dataset.py
       - src/pii_gateway/data/openpii1m.py
-      - src/pii_gateway/generators/nir.py
-      - src/pii_gateway/generators/checksums.py
+      - src/pii_gateway/generators/checksums/nir.py
     params:
       - prepare_fr_dataset.seed
     outs:
       - data/generated/fr_tier1.parquet
+
+  merge_training_dataset:
+    # Combines fr_tier1.parquet with tier3_final.jsonl (the TIER3/SIRET/
+    # IBAN/PII-free generated set -- produced separately, outside DVC's
+    # automatic reproduction, since that pipeline involves paid, non-
+    # deterministic LLM API calls; see decisions.md) into the final
+    # training file. Deliberately NOT a dependency on the scripts that
+    # produce tier3_final.jsonl -- only on the file itself, so this stage
+    # re-runs when the DATA changes, not when the generation prompt does.
+    cmd: python scripts/prepare_final_training_dataset.py
+    deps:
+      - scripts/prepare_final_training_dataset.py
+      - src/pii_gateway/data/merge_training_data.py
+      - data/generated/fr_tier1.parquet
+      - data/generated/tier3_final.jsonl
+    outs:
+      - data/generated/training_dataset.parquet

@@ -13,7 +13,7 @@ import random
 
 from datasets import Dataset, concatenate_datasets, load_dataset
 
-from pii_gateway.generators.nir import generate_nir
+from pii_gateway.generators.checksums.nir import generate_nir
 from pii_gateway.paths import HF_HOME_DIR
 
 DATASET_NAME = "ai4privacy/pii-masking-openpii-1m"

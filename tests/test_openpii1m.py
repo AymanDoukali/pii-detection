@@ -10,7 +10,7 @@ require a network call or the multi-GB download.
 import random
 
 from pii_gateway.data.openpii1m import replace_socialnum_spans
-from pii_gateway.generators.checksums import is_valid_nir
+from pii_gateway.generators.checksums.nir import is_valid_nir
 
 
 def _make_row(source_text: str, privacy_mask: list[dict]) -> dict:

@@ -3,13 +3,25 @@ CLAUDE.md
 french-pii-project-tracker.md
 decisions.md
 
-# Data — never committed directly to git.
-# data/private/ additionally must never be DVC-tracked (see CLAUDE.md non-negotiable #2).
-# data/raw/, data/generated/, data/benchmark/ are versioned via DVC instead once dvc add runs.
-data/raw/
-data/generated/
-data/benchmark/
+# data/private/ is never DVC-tracked either (see CLAUDE.md non-negotiable #2)
+# -- always ignored, nothing else manages this exclusion.
 data/private/
+
+# data/raw/, data/generated/, data/benchmark/ hold DVC-tracked artifacts
+# (dvc.yaml stage outputs, or plain `dvc add`). DVC manages its own scoped
+# .gitignore entries per tracked file/output automatically, so this file
+# does NOT blanket-ignore those directories -- a blanket ignore here is
+# exactly what made `dvc add data/generated/tier3_final.jsonl` fail: the
+# resulting .dvc pointer file (which git must track -- that's how a git
+# commit ties to a specific data version) fell under the same ignore as
+# the data itself.
+#
+# It's normal to briefly see an untracked, not-yet-dvc-added file under
+# these directories in `git status` -- that's expected in a DVC-managed
+# repo, not something to hide. Only genuinely-never-tracked scratch/cache
+# content gets an explicit ignore:
+data/raw/hf_home/
+data/generated/tier3_raw/
 
 # Exploratory/scratch notebooks — findings that matter get captured in
 # writeup/ or decisions.md instead, so the notebooks themselves are disposable.

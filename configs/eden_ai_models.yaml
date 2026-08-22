@@ -1,0 +1,22 @@
+# Models used by scripts/generate_tier3_batch.py to generate TIER3/PII-free
+# training data via Eden AI (https://api.edenai.run/v3/chat/completions).
+#
+# Format: Eden AI's "provider/model-id" string, e.g. "openai/gpt-5.6" or
+# "anthropic/claude-sonnet-5" -- check your Eden AI dashboard for the exact
+# strings your account has access to; none are pre-filled here since they
+# haven't been confirmed against your account.
+#
+# Tracked in git (not a local/gitignored file) deliberately -- per
+# CLAUDE.md's convention, configs/ holds per-experiment settings that
+# results should be traceable back to. Knowing exactly which models
+# produced which slice of training data matters if a category later turns
+# out to under/over-perform.
+#
+# Fill this in, then run:
+#   python scripts/generate_tier3_batch.py
+models:
+  [
+    "azure/gpt-4o-mini",
+    "google/gemini-2.5-flash-lite",
+    "mistral/mistral-small-latest",
+  ]

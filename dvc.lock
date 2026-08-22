@@ -9,16 +9,12 @@ stages:
       size: 1444
     - path: src/pii_gateway/data/openpii1m.py
       hash: md5
-      md5: bd2a0fc98a3b68044959d21c11d75d89
-      size: 6171
-    - path: src/pii_gateway/generators/checksums.py
+      md5: bcbf95a04d7a9ca990459ea86021209b
+      size: 6181
+    - path: src/pii_gateway/generators/checksums/nir.py
       hash: md5
-      md5: c793fb2f5e649d424dc69026f287661f
-      size: 6252
-    - path: src/pii_gateway/generators/nir.py
-      hash: md5
-      md5: 8c57b6e4c2bbcd536a97c9af5a689949
-      size: 6691
+      md5: e738bcc6c97b9992d7065c733734183d
+      size: 12697
     params:
       params.yaml:
         prepare_fr_dataset.seed: 42
@@ -27,3 +23,27 @@ stages:
       hash: md5
       md5: 3104e6100dbd797cb9fd273fa400657c
       size: 34055589
+  merge_training_dataset:
+    cmd: python scripts/prepare_final_training_dataset.py
+    deps:
+    - path: data/generated/fr_tier1.parquet
+      hash: md5
+      md5: 3104e6100dbd797cb9fd273fa400657c
+      size: 34055589
+    - path: data/generated/tier3_final.jsonl
+      hash: md5
+      md5: 19dc6f71c4efd1f2dcbb05d656f20f36
+      size: 1919513
+    - path: scripts/prepare_final_training_dataset.py
+      hash: md5
+      md5: 98e69f3844752d5fa1774f3cb8e807db
+      size: 1639
+    - path: src/pii_gateway/data/merge_training_data.py
+      hash: md5
+      md5: f80c3a9aa8569b928fc007d1525bdcf8
+      size: 3807
+    outs:
+    - path: data/generated/training_dataset.parquet
+      hash: md5
+      md5: eae39ff312d7ff2f998a212ac2805fe7
+      size: 24308988
